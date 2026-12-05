@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<!--
+  صفحة هبوط نموذجية — Coffee Black (مشروع خيالي لعرض الأعمال)
+  ملف واحد فيه HTML + CSS + JS. مفيش أي ملف خارجي ولا خطوط من النت.
+  عدّل الألوان من :root تحت، والنصوص من الأقسام.
+  المنيو كله متكتوب تحت في قسم "المنيو" — كل صنف في سطر <li>.
+-->
+<html lang="ar" dir="rtl" class="no-js">
+<head>
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coffee Black | منيو القهوة والمشروبات — المنصورة</title>
+  <meta name="description" content="Coffee Black: منيو كامل فيه 96 صنف — قهوة، آيس كوفي، فرابيه، عصير فريش، ميلك شيك وسموذي. المنصورة." />
+
+  <style>
+    /* ============================================================
+       1) المتغيّرات — غيّر من هنا وبس وهتلاقي الصفحة كلها اتغيرت
+       ============================================================ */
+    :root {
+      --espresso: #1d1410;
+      --espresso-soft: #2b1e17;
+      --cream: #fbf5ec;
+      --cream-2: #f4e9d8;
+      --terra: #b8562f;
+      --terra-dark: #9a4525;
+      --gold: #d8a04a;
+      --ink: #271d17;
+      --muted: #7c6b5e;
+      --line: rgba(39, 29, 23, .13);
+      --radius: 18px;
+      --shadow: 0 18px 40px -22px rgba(29, 20, 16, .5);
+      --font: "Cairo", "Noto Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+    }
+
+    /* ============================================================
+       2) إعدادات عامة
+       ============================================================ */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    .wrap {
+      width: 100%;
+      max-width: 1140px;
+      margin-inline: auto;
+      padding-inline: 22px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .18s ease, background .18s ease, color .18s ease, border-color .18s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--terra); color: #fff; }
+    .btn-primary:hover { background: var(--terra-dark); }
+    .btn-ghost { background: transparent; color: var(--cream); border-color: rgba(251, 245, 236, .35); }
+    .btn-ghost:hover { background: rgba(251, 245, 236, .1); }
+
+    .section { padding: 88px 0; }
+    .section-head { max-width: 640px; margin-bottom: 40px; }
+    .eyebrow {
+      display: inline-block;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      color: var(--terra);
+      margin-bottom: 10px;
+    }
+    h2 { font-size: clamp(1.6rem, 3.4vw, 2.4rem); line-height: 1.3; letter-spacing: -.01em; }
+    .section-head p { color: var(--muted); margin-top: 12px; font-size: 1.02rem; }
+
+    /* ============================================================
+       3) الهيدر
+       ============================================================ */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(29, 20, 16, .93);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(251, 245, 236, .1);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+    }
+    .logo { display: flex; align-items: center; gap: 11px; color: var(--cream); }
+    .logo-mark {
+      width: 40px; height: 40px;
+      display: grid; place-items: center;
+      border-radius: 12px;
+      background: linear-gradient(145deg, var(--gold), var(--terra));
+      color: var(--espresso);
+      flex: 0 0 auto;
+    }
+    .logo-text { display: flex; flex-direction: column; line-height: 1.15; }
+    .logo-text b {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 1.16rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      direction: ltr;
+    }
+    .logo-text small { font-size: .68rem; color: rgba(251, 245, 236, .6); font-weight: 600; letter-spacing: .18em; }
+
+    .nav { display: flex; align-items: center; gap: 26px; }
+    .nav a { color: rgba(251, 245, 236, .84); font-size: .95rem; font-weight: 600; }
+    .nav a:hover { color: #fff; }
+    .header .btn { padding: 10px 20px; font-size: .92rem; }
+
+    /* زرار الموبايل */
+    .burger {
+      display: none;
+      width: 44px; height: 44px;
+      border: 1px solid rgba(251, 245, 236, .25);
+      border-radius: 12px;
+      background: transparent;
+      cursor: pointer;
+      padding: 11px 10px;
+    }
+    .burger span {
+      display: block;
+      height: 2px;
+      background: var(--cream);
+      border-radius: 2px;
+      transition: transform .25s ease, opacity .2s ease;
+    }
+    .burger span + span { margin-top: 6px; }
+    .burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    /* ============================================================
+       4) الهيرو
+       ============================================================ */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(900px 420px at 88% -10%, rgba(216, 160, 74, .26), transparent 60%),
+        radial-gradient(700px 500px at 10% 110%, rgba(184, 86, 47, .32), transparent 60%),
+        var(--espresso);
+      color: var(--cream);
+      padding: 80px 0 92px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: rgba(251, 245, 236, .1);
+      border: 1px solid rgba(251, 245, 236, .18);
+      font-size: .84rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+    .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #6fce8f;
+      box-shadow: 0 0 0 4px rgba(111, 206, 143, .18);
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5.2vw, 3.4rem);
+      line-height: 1.22;
+      letter-spacing: -.02em;
+      margin-bottom: 18px;
+    }
+    .hero h1 em { font-style: normal; color: var(--gold); }
+    .hero p.lead {
+      font-size: clamp(1rem, 1.6vw, 1.1rem);
+      color: rgba(251, 245, 236, .78);
+      max-width: 31em;
+      margin-bottom: 30px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+    /* كارت جانبي في الهيرو */
+    .hero-card {
+      background: rgba(251, 245, 236, .06);
+      border: 1px solid rgba(251, 245, 236, .14);
+      border-radius: 24px;
+      padding: 26px;
+      backdrop-filter: blur(6px);
+    }
+    .hero-card h3 { font-size: .95rem; color: rgba(251, 245, 236, .66); font-weight: 600; margin-bottom: 16px; }
+    .hours { display: grid; gap: 10px; margin-bottom: 18px; }
+    .hours li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: .94rem;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed rgba(251, 245, 236, .14);
+    }
+    .hours li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .hours span:last-child { color: var(--gold); font-weight: 700; white-space: nowrap; }
+    .hero-picks { border-top: 1px solid rgba(251, 245, 236, .12); padding-top: 14px; }
+    .hero-picks b { display: block; font-size: .82rem; color: rgba(251, 245, 236, .6); font-weight: 600; margin-bottom: 6px; }
+    .hero-picks span { font-size: .9rem; color: rgba(251, 245, 236, .9); }
+
+    /* ============================================================
+       5) شريط الأرقام
+       ============================================================ */
+    .stats {
+      background: var(--cream-2);
+      border-block: 1px solid var(--line);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      padding: 26px 0;
+      text-align: center;
+    }
+    .stat b { display: block; font-size: 1.6rem; line-height: 1.2; }
+    .stat span { font-size: .86rem; color: var(--muted); }
+
+    /* ============================================================
+       6) المنيو
+       ============================================================ */
+    /* شرايط الأقسام */
+    .menu-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 34px;
+    }
+    .tab {
+      font-family: inherit;
+      font-size: .9rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 9px 18px;
+      cursor: pointer;
+      transition: background .16s ease, color .16s ease, border-color .16s ease;
+    }
+    .tab:hover { border-color: var(--terra); color: var(--terra); }
+    .tab.is-active {
+      background: var(--espresso);
+      border-color: var(--espresso);
+      color: var(--cream);
+    }
+    /* زرار الفلترة مالوش لازمة من غير جافاسكريبت */
+    html.no-js .menu-tabs { display: none; }
+
+    /* الأقسام نفسها — عمودين على الديسكتوب */
+    .menu-groups {
+      column-count: 2;
+      column-gap: 46px;
+    }
+    .menu-group {
+      break-inside: avoid;
+      margin-bottom: 34px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px 24px 16px;
+      box-shadow: 0 10px 26px -24px rgba(29, 20, 16, .5);
+    }
+    .menu-group-title {
+      font-size: 1.1rem;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 6px;
+      border-bottom: 2px solid var(--cream-2);
+    }
+    .menu-group-title span {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: .68rem;
+      letter-spacing: .16em;
+      color: var(--muted);
+      font-weight: 700;
+      direction: ltr;
+    }
+
+    .menu-list { display: block; }
+    .menu-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--line);
+    }
+    .menu-row:last-child { border-bottom: 0; }
+    .m-name { font-size: .96rem; font-weight: 600; }
+    .m-star { color: var(--gold); font-size: .85rem; margin-inline-end: 3px; }
+    .m-dots {
+      flex: 1 1 auto;
+      min-width: 14px;
+      border-bottom: 2px dotted rgba(39, 29, 23, .22);
+      transform: translateY(-4px);
+    }
+    .m-price {
+      font-weight: 800;
+      color: var(--terra);
+      white-space: nowrap;
+      font-size: .96rem;
+    }
+    .m-price i { font-style: normal; font-size: .7rem; font-weight: 700; color: var(--muted); margin-inline-start: 2px; }
+
+    /* لو اخترت قسم واحد: الكارت بياخد العرض كله واللستة تتقسم عمودين */
+    .menu-groups.is-single { column-count: 1; }
+    .menu-groups.is-single .menu-list { column-count: 2; column-gap: 44px; }
+    .menu-groups.is-single .menu-row { break-inside: avoid; }
+
+    .menu-note {
+      margin-top: 22px;
+      font-size: .85rem;
+      color: var(--muted);
+    }
+
+    /* ============================================================
+       7) ليه إحنا
+       ============================================================ */
+    .why { background: var(--espresso); color: var(--cream); }
+    .why .eyebrow { color: var(--gold); }
+    .why .section-head p { color: rgba(251, 245, 236, .7); }
+    .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .card {
+      background: rgba(251, 245, 236, .05);
+      border: 1px solid rgba(251, 245, 236, .12);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+    .icon {
+      width: 46px; height: 46px;
+      display: grid; place-items: center;
+      border-radius: 14px;
+      background: rgba(216, 160, 74, .16);
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    .card p { font-size: .94rem; color: rgba(251, 245, 236, .68); }
+
+    /* ============================================================
+       8) تواصل / فورم
+       ============================================================ */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .info-list { display: grid; gap: 18px; margin-top: 26px; }
+    .info-list li { display: flex; gap: 14px; align-items: flex-start; }
+    .info-list .icon { margin: 0; flex: 0 0 auto; width: 42px; height: 42px; background: rgba(184, 86, 47, .1); color: var(--terra); }
+    .info-list b { display: block; font-size: .95rem; }
+    .info-list span { font-size: .9rem; color: var(--muted); }
+
+    form {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-size: .9rem; font-weight: 700; margin-bottom: 7px; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: .96rem;
+      color: var(--ink);
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      outline: none;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .field textarea { resize: vertical; min-height: 110px; }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--terra);
+      box-shadow: 0 0 0 4px rgba(184, 86, 47, .12);
+    }
+    .field input.invalid, .field textarea.invalid { border-color: #d64545; box-shadow: 0 0 0 4px rgba(214, 69, 69, .1); }
+    .error { display: none; color: #d64545; font-size: .82rem; margin-top: 6px; }
+    .error.show { display: block; }
+    form .btn { width: 100%; justify-content: center; }
+    .form-note { font-size: .8rem; color: var(--muted); text-align: center; margin-top: 12px; }
+
+    .success {
+      display: none;
+      background: rgba(63, 145, 90, .1);
+      border: 1px solid rgba(63, 145, 90, .3);
+      color: #2f6b45;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: .92rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .success.show { display: block; }
+
+    /* ============================================================
+       9) الفوتر
+       ============================================================ */
+    footer {
+      background: var(--espresso-soft);
+      color: rgba(251, 245, 236, .7);
+      padding: 40px 0;
+      font-size: .88rem;
+    }
+    .footer-inner { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; }
+    .footer-inner a:hover { color: var(--gold); }
+
+    /* ============================================================
+       10) حركة الظهور — بتشتغل مع JavaScript تحت
+       ============================================================ */
+    /* الافتراضي: العناصر ظاهرة. لو الجافاسكريبت شغّال بس بنخفيها لحد ما تظهر */
+    .reveal { opacity: 1; transform: none; }
+    html.js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
+    html.js .reveal.in { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      html.js .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* ============================================================
+       11) الموبايل والتابلت
+       ============================================================ */
+    @media (max-width: 940px) {
+      .hero-grid, .contact-grid { grid-template-columns: 1fr; gap: 38px; }
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 22px; }
+      .menu-groups { column-gap: 30px; }
+    }
+
+    @media (max-width: 720px) {
+      .section { padding: 64px 0; }
+      .hero { padding: 58px 0 66px; }
+      .burger { display: block; }
+      .nav {
+        position: absolute;
+        inset-inline: 0;
+        top: 74px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        background: var(--espresso);
+        border-bottom: 1px solid rgba(251, 245, 236, .12);
+        padding: 12px 22px 20px;
+        display: none;
+      }
+      .nav.open { display: flex; }
+      .nav a { padding: 11px 4px; border-bottom: 1px solid rgba(251, 245, 236, .07); }
+      .nav .btn { margin-top: 12px; justify-content: center; }
+      .why-grid { grid-template-columns: 1fr; }
+      .menu-groups { column-count: 1; }
+      .menu-groups.is-single .menu-list { column-count: 1; }
+      .menu-group { padding: 20px 18px 14px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* ============================================================
+       12) للطباعة — تقدر تطبع المنيو ورق
+       ============================================================ */
+    @media print {
+      .header, .hero, .stats, .why, #contact, footer, .menu-tabs { display: none !important; }
+      body { background: #fff; }
+      .section { padding: 0; }
+      .menu-groups { column-count: 2; }
+      .menu-group { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======================= الهيدر ======================= -->
+  <header class="header">
+    <div class="wrap header-inner">
+      <a href="#top" class="logo">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 8h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z"/>
+            <path d="M16 9h2a3 3 0 0 1 0 6h-2"/>
+            <path d="M7 3v2M11 3v2"/>
+          </svg>
+        </span>
+        <span class="logo-text">
+          <b>Coffee Black</b>
+          <small>كافيه · المنصورة</small>
+        </span>
+      </a>
+
+      <button class="burger" id="burger" aria-label="فتح القائمة" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="nav">
+        <a href="#menu">المنيو</a>
+        <a href="#why">ليه إحنا</a>
+        <a href="#contact">تواصل معانا</a>
+        <a href="#contact" class="btn btn-primary">احجز طاولة</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ======================= الهيرو ======================= -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge"><span class="dot"></span> مفتوح دلوقتي · المنصورة</span>
+        <h1>قهوة <em>بلاك</em><br />طعم يفضل معاك</h1>
+        <p class="lead">
+          من الإسبريسو السنجل لحد الميلك شيك بالكيندر: 96 صنف في 9 أقسام،
+          كلهم بيتعملوا قدامك بنفس الاهتمام. اختار مزاجك واقعد.
+        </p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn btn-primary">شوف المنيو كامل</a>
+          <a href="#contact" class="btn btn-ghost">احجز طاولة</a>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <h3>مواعيد العمل</h3>
+        <ul class="hours">
+          <li><span>السبت — الخميس</span><span>8 ص — 2 ص</span></li>
+          <li><span>الجمعة</span><span>2 م — 2 ص</span></li>
+          <li><span>المكان</span><span>المنصورة، الدقهلية</span></li>
+        </ul>
+        <div class="hero-picks">
+          <b>الأكثر طلبًا</b>
+          <span>إسبريسو دابل 50 · فلات وايت 60 · اسبانيش لاتيه 90</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ======================= شريط الأرقام ======================= -->
+  <section class="stats">
+    <div class="wrap stats-grid">
+      <div class="stat"><b>96</b><span>صنف في المنيو</span></div>
+      <div class="stat"><b>9</b><span>أقسام</span></div>
+      <div class="stat"><b>23</b><span>مشروب قهوة</span></div>
+      <div class="stat"><b>25</b><span>ميلك شيك</span></div>
+    </div>
+  </section>
+
+  <!-- ======================= المنيو ======================= -->
+  <!--
+    كل قسم جوه <div class="menu-group" data-cat="...">
+    وكل صنف سطر <li class="menu-row"> فيه: الاسم + النقط + السعر.
+    لو عايز تضيف صنف، انسخ سطر <li> وعدّل الاسم والسعر.
+    لو عايز تخلي صنف "الأكثر طلبًا" حط <span class="m-star">★</span> قبله.
+  -->
+  <section class="section" id="menu">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">المنيو</span>
+        <h2>المنيو كامل</h2>
+        <p>الأسعار بالجنيه المصري. ★ معناها إن الصنف من الأكثر طلبًا عندنا.</p>
+      </div>
+
+      <div class="menu-tabs" role="tablist" aria-label="أقسام المنيو">
+        <button type="button" class="tab is-active" data-cat="all" role="tab" aria-selected="true">كل المنيو</button>
+        <button type="button" class="tab" data-cat="coffee" role="tab" aria-selected="false">قهوة</button>
+        <button type="button" class="tab" data-cat="icecoffee" role="tab" aria-selected="false">آيس كوفي</button>
+        <button type="button" class="tab" data-cat="hotcoffee" role="tab" aria-selected="false">قهوة ساخنة</button>
+        <button type="button" class="tab" data-cat="extras" role="tab" aria-selected="false">إضافات</button>
+        <button type="button" class="tab" data-cat="frappe" role="tab" aria-selected="false">آيس فرابيه</button>
+        <button type="button" class="tab" data-cat="juice" role="tab" aria-selected="false">عصير فريش</button>
+        <button type="button" class="tab" data-cat="soda" role="tab" aria-selected="false">سودا</button>
+        <button type="button" class="tab" data-cat="milkshake" role="tab" aria-selected="false">ميلك شيك</button>
+        <button type="button" class="tab" data-cat="smoothie" role="tab" aria-selected="false">سموذي</button>
+      </div>
+
+      <div class="menu-groups" id="menu-groups">
+      <div class="menu-group" data-cat="coffee">
+        <h3 class="menu-group-title">قهوة <span>COFFEES</span></h3>
+        <ul class="menu-list">
+          <li class="menu-row"><span class="m-name">سبريسو سنجل</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">40<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name"><span class="m-star" title="الأكثر طلبًا">★</span>سبريسو دابل</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">50<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">أمريكانو</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">40<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">ميكاتو</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">50<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">كوتادو</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">60<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name"><span class="m-star" title="الأكثر طلبًا">★</span>فلات وايت</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">60<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">لاتيه</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">70<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">كابتشينو</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">70<i>ج.م</i></span></li>
+        </ul>
+      </div>
+      <div class="menu-group" data-cat="icecoffee">
+        <h3 class="menu-group-title">آيس كوفي <span>ICE COFFEE</span></h3>
+        <ul class="menu-list">
+          <li class="menu-row"><span class="m-name">كلاسيك</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">70<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">لاتيه</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">80<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">ميكاتو</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">70<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">كابتشينو</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">80<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">ماتشا</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">90<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name"><span class="m-star" title="الأكثر طلبًا">★</span>اسبانيش لاتيه</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">90<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">موكا</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">80<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">وايت موكا</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">80<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">ديرتي سبريسو</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">90<i>ج.م</i></span></li>
+        </ul>
+      </div>
+      <div class="menu-group" data-cat="hotcoffee">
+        <h3 class="menu-group-title">قهوة ساخنة <span>HOT COFFEE</span></h3>
+        <ul class="menu-list">
+          <li class="menu-row"><span class="m-name">قهوة فرنساوي</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">45<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">قهوة تركي</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">35<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">قهوة بندق</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">45<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">قهوة هوت شيكولاتة</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">60<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">هوت شيكولاتة مارشميلو</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">80<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">قهوة هوت نوتيلا</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">70<i>ج.م</i></span></li>
+        </ul>
+      </div>
+      <div class="menu-group" data-cat="extras">
+        <h3 class="menu-group-title">إضافات <span>EXTRAS</span></h3>
+        <ul class="menu-list">
+          <li class="menu-row"><span class="m-name">بندق</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">20<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">كراميل</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">20<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">فانيليا</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">20<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">جوز هند</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">20<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">بوبا</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">30<i>ج.م</i></span></li>
+        </ul>
+      </div>
+      <div class="menu-group" data-cat="frappe">
+        <h3 class="menu-group-title">آيس فرابيه <span>ICE FRAPPE</span></h3>
+        <ul class="menu-list">
+          <li class="menu-row"><span class="m-name">فرابيه شيكولاتة</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">80<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name"><span class="m-star" title="الأكثر طلبًا">★</span>كيندر</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">110<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">نوتيلا</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">80<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">كراميل</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">70<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">فانيليا</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">70<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">بندق</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">80<i>ج.م</i></span></li>
+        </ul>
+      </div>
+      <div class="menu-group" data-cat="juice">
+        <h3 class="menu-group-title">عصير فريش <span>FRESH JUICE</span></h3>
+        <ul class="menu-list">
+          <li class="menu-row"><span class="m-name">مانجا</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">80<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">فراولة</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">80<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">بطيخ</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">80<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">كيوي</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">100<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">ليمون بالنعناع</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">70<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">موز بلبن</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">70<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name"><span class="m-star" title="الأكثر طلبًا">★</span>أفوكادو</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">130<i>ج.م</i></span></li>
+        </ul>
+      </div>
+      <div class="menu-group" data-cat="soda">
+        <h3 class="menu-group-title">سودا <span>SODA</span></h3>
+        <ul class="menu-list">
+          <li class="menu-row"><span class="m-name">باشوت فروت</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">90<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">شيري كولا</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">70<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">صن شاين</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">70<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">كيوي</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">70<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">ريدبول</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">100<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">بلو بيري</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">70<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">ميكس بيري</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">80<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">ليمون بالنعناع</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">70<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">بطيخ</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">70<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">خوخ</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">70<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">أناناس</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">70<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">بلو سكاي</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">70<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">صن سيت</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">80<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">صن رايز</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">80<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">بلو ماريندا</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">80<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name"><span class="m-star" title="الأكثر طلبًا">★</span>هامر هيد</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">150<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">ووتر ميلو</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">70<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">جوز هند</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">80<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">بلاك كوفي</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">80<i>ج.م</i></span></li>
+        </ul>
+      </div>
+      <div class="menu-group" data-cat="milkshake">
+        <h3 class="menu-group-title">ميلك شيك <span>MILKSHAKE</span></h3>
+        <ul class="menu-list">
+          <li class="menu-row"><span class="m-name">مانجا</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">80<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">فراولة</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">80<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">توت</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">80<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">بطيخ</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">80<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">نوتيلا</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">80<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">أوريو</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">80<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">تويكس</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">80<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name"><span class="m-star" title="الأكثر طلبًا">★</span>كيندر</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">100<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">لوتس</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">90<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">جوز هند</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">100<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">زبادي توت</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">80<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">وايت شيكولاتة</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">80<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">شيكولاتة</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">80<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">بيستاشيو</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">120<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">فانيليا</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">80<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">بندق</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">80<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">كراميل</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">80<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">أفوكادو</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">130<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">سنيكرز</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">120<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">كيت كات</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">120<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">قهوة</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">100<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">كيوي</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">80<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">موز</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">80<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">كوكيز</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">120<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">ريد فيلفت</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">90<i>ج.م</i></span></li>
+        </ul>
+      </div>
+      <div class="menu-group" data-cat="smoothie">
+        <h3 class="menu-group-title">سموذي <span>SMOOTHIE</span></h3>
+        <ul class="menu-list">
+          <li class="menu-row"><span class="m-name">مانجا</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">80<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">كيوي</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">70<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">خوخ</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">70<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">أناناس</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">70<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">بطيخ</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">90<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">فراولة</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">80<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">ليمون بالنعناع</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">70<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">بلو بيري</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">80<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">ميكس بيري</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">80<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">باشوت فروت</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">90<i>ج.م</i></span></li>
+          <li class="menu-row"><span class="m-name">جرين أبل</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">70<i>ج.م</i></span></li>
+        </ul>
+      </div>
+      </div>
+
+      <p class="menu-note">الأسعار قابلة للتغيير · الإضافات بتتضاف على أي مشروب.</p>
+    </div>
+  </section>
+
+  <!-- ======================= ليه إحنا ======================= -->
+  <section class="section why" id="why">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">ليه إحنا</span>
+        <h2>مش بس قهوة حلوة</h2>
+        <p>بلاك معمول عشان تقعد فيه، مش عشان تاخد وتجري.</p>
+      </div>
+
+      <div class="why-grid">
+        <article class="card reveal">
+          <span class="icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 2"/><path d="M21 3l-3 3"/>
+            </svg>
+          </span>
+          <h3>تحميص أسبوعي</h3>
+          <p>بنحمّص كمية صغيرة كل أسبوع، فالحبة بتوصلك وهي لسه طازة، مش قعدت شهور في المخزن.</p>
+        </article>
+
+        <article class="card reveal">
+          <span class="icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 3h8l1 5H7l1-5Z"/><path d="M7 8h10l1 13H6L7 8Z"/><path d="M9 13h6"/>
+            </svg>
+          </span>
+          <h3>منيو لكل مزاج</h3>
+          <p>96 صنف بين قهوة ساخنة وآيس، فرابيه، عصير فريش، سودا، ميلك شيك وسموذي. لو مش لاقي حاجة، الباريستا هيظبطلك واحدة.</p>
+        </article>
+
+        <article class="card reveal">
+          <span class="icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12a7 7 0 0 1 14 0"/><rect x="2" y="12" width="4" height="7" rx="2"/><rect x="18" y="12" width="4" height="7" rx="2"/>
+            </svg>
+          </span>
+          <h3>واي فاي ومقابس</h3>
+          <p>نت سريع، مقابس عند كل طاولة، وموسيقى هادية. تقدر تشتغل أو تذاكر ساعات من غير إزعاج.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= تواصل ======================= -->
+  <section class="section" id="contact">
+    <div class="wrap contact-grid">
+      <div class="reveal">
+        <span class="eyebrow">تواصل</span>
+        <h2>تعالى نتحجزلك طاولة</h2>
+        <p style="color: var(--muted); margin-top: 12px;">
+          ابعتلنا رسالة وهنرد عليك في نفس اليوم. لو جاي مجموعة كبيرة، قوللنا العدد قبلها بيوم.
+        </p>
+
+        <ul class="info-list">
+          <li>
+            <span class="icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+            </span>
+            <div><b>المكان</b><span>المنصورة، الدقهلية</span></div>
+          </li>
+          <li>
+            <span class="icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/>
+              </svg>
+            </span>
+            <div><b>تليفون</b><span dir="ltr">0100 000 0000</span></div>
+          </li>
+          <li>
+            <span class="icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+              </svg>
+            </span>
+            <div><b>مواعيد العمل</b><span>السبت — الخميس 8 ص لـ 2 ص · الجمعة 2 م لـ 2 ص</span></div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- الفورم: التحقق منه في JavaScript تحت -->
+      <form id="booking-form" novalidate>
+        <div class="success" id="success">تم استلام رسالتك. هنكلمك على نفس الرقم خلال ساعات العمل. شكرًا!</div>
+
+        <div class="field">
+          <label for="name">الاسم</label>
+          <input type="text" id="name" name="name" placeholder="اسمك الكريم" autocomplete="name" />
+          <div class="error" id="name-error">اكتب اسمك (حرفين على الأقل).</div>
+        </div>
+
+        <div class="field">
+          <label for="phone">رقم الموبايل</label>
+          <input type="tel" id="phone" name="phone" placeholder="01xxxxxxxxx" inputmode="numeric" dir="ltr" autocomplete="tel" />
+          <div class="error" id="phone-error">رقم غير صحيح. لازم يبدأ بـ 010 أو 011 أو 012 أو 015 ويكون 11 رقم.</div>
+        </div>
+
+        <div class="field">
+          <label for="type">نوع الطلب</label>
+          <select id="type" name="type">
+            <option value="table">حجز طاولة</option>
+            <option value="order">طلب تيك أواي</option>
+            <option value="event">حجز مجموعة / مناسبة</option>
+            <option value="other">سؤال أو اقتراح</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="message">رسالتك</label>
+          <textarea id="message" name="message" placeholder="مثال: عايزين طاولة 4 أفراد يوم الخميس الساعة 8 بالليل."></textarea>
+          <div class="error" id="message-error">اكتب رسالة قصيرة (10 حروف على الأقل).</div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">ابعت الرسالة</button>
+        <p class="form-note">النموذج ده للعرض بس — مش بيبعت بيانات لحد.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ======================= الفوتر ======================= -->
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year">2026</span> Coffee Black — كل الحقوق محفوظة.</span>
+      <span>صفحة نموذجية لعرض الأعمال · <a href="#top">ارجع لفوق</a></span>
+    </div>
+  </footer>
+
+  <script>
+    /* ============================================================
+       1) قائمة الموبايل
+       بنضيف كلاس open على القائمة لما تدوس على الزرار،
+       وبنقفلها لوحدها لما تختار لينك.
+       ============================================================ */
+    const burger = document.getElementById('burger');
+    const nav = document.getElementById('nav');
+
+    burger.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('open');
+      burger.setAttribute('aria-expanded', String(isOpen));
+      burger.setAttribute('aria-label', isOpen ? 'قفل القائمة' : 'فتح القائمة');
+    });
+
+    nav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        burger.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    /* ============================================================
+       2) فلترة المنيو بالأقسام
+       كل زرار .tab معاه data-cat، وكل قسم .menu-group معاه data-cat.
+       بنخفي كل الأقسام اللي مش نفس القسم المختار (hidden).
+       ============================================================ */
+    const tabs = document.querySelectorAll('.tab');
+    const groups = document.querySelectorAll('.menu-group');
+    const menuGroups = document.getElementById('menu-groups');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => {
+          t.classList.remove('is-active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('is-active');
+        tab.setAttribute('aria-selected', 'true');
+
+        const chosen = tab.dataset.cat;
+        menuGroups.classList.toggle('is-single', chosen !== 'all');
+        groups.forEach((group) => {
+          group.hidden = !(chosen === 'all' || group.dataset.cat === chosen);
+        });
+      });
+    });
+
+    /* ============================================================
+       3) حركة الظهور (scroll reveal)
+       IntersectionObserver بيقول لنا العنصر دخل الشاشة ولا لسه،
+       فبنضيف كلاس in اللي بيشغّل الحركة من الـ CSS.
+       ============================================================ */
+    const revealItems = document.querySelectorAll('.reveal');
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            observer.unobserve(entry.target); // مش محتاجين نراقبه تاني
+          }
+        });
+      }, { threshold: 0.15 });
+
+      revealItems.forEach((item) => observer.observe(item));
+    } else {
+      // لو المتصفح قديم: نظهر كل حاجة على طول
+      revealItems.forEach((item) => item.classList.add('in'));
+    }
+
+    /* ============================================================
+       4) التحقق من الفورم
+       كل خانة ليها دالة تحقق بترجع true أو false،
+       وبنضيف كلاس invalid + نظهر رسالة الخطأ.
+       ============================================================ */
+    const form = document.getElementById('booking-form');
+    const successBox = document.getElementById('success');
+
+    const nameInput = document.getElementById('name');
+    const phoneInput = document.getElementById('phone');
+    const messageInput = document.getElementById('message');
+
+    function setError(input, errorId, hasError) {
+      const error = document.getElementById(errorId);
+      input.classList.toggle('invalid', hasError);
+      error.classList.toggle('show', hasError);
+      return !hasError;
+    }
+
+    function checkName() {
+      return setError(nameInput, 'name-error', nameInput.value.trim().length < 2);
+    }
+
+    function checkPhone() {
+      // أرقام مصر: 010 / 011 / 012 / 015 + 8 أرقام
+      const value = phoneInput.value.replace(/\s|-/g, '');
+      const valid = /^01[0125]\d{8}$/.test(value);
+      return setError(phoneInput, 'phone-error', !valid);
+    }
+
+    function checkMessage() {
+      return setError(messageInput, 'message-error', messageInput.value.trim().length < 10);
+    }
+
+    // بنراجع الخانة وهي بتتعدل بعد أول محاولة إرسال
+    nameInput.addEventListener('input', checkName);
+    phoneInput.addEventListener('input', checkPhone);
+    messageInput.addEventListener('input', checkMessage);
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault(); // نمنع إعادة تحميل الصفحة
+
+      const okName = checkName();
+      const okPhone = checkPhone();
+      const okMessage = checkMessage();
+
+      if (!okName || !okPhone || !okMessage) {
+        // نروح لأول خانة فيها خطأ
+        const firstInvalid = form.querySelector('.invalid');
+        if (firstInvalid) firstInvalid.focus();
+        successBox.classList.remove('show');
+        return;
+      }
+
+      // هنا مكان الإرسال الحقيقي (fetch أو خدمة زي Formspree)
+      successBox.classList.add('show');
+      form.reset();
+      successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      // نشيل رسالة النجاح بعد 6 ثواني
+      setTimeout(() => successBox.classList.remove('show'), 6000);
+    });
+
+    /* ============================================================
+       5) سنة الفوتر أوتوماتيك
+       ============================================================ */
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
